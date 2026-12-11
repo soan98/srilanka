@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>brugersignalet. 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="brugersignalet. 2026">
+<meta property="og:image" content="https://soanconsult.com/brugersignal-2026/cover.jpg">
+<meta name="claude:search" content="En årsopsamling for Brugeraktivering i DR fortalt som en story i fuld skærm, hvor man tapper sig gennem kort med årets tal, mails, læringer og nyheder. Kortene har store animerede tal på flader i DR's farver og kan ledsages af en lille genereret musikloop. Minder om en årsopsummering i story-format.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festlig, kort og selvsikker – et internt årsshow
+   IDEA: en story-stak man tapper igennem, kort for kort
+   PICTURE: ét kæmpe tal pr. kort, der tæller op, med farveflader og signal-buer
+   COLOUR and TYPE: DR-rød #9C0004, mørkebrun #240105, lyserød, laks, lilla, lavendel, petrol · Inter Tight 900
+   LAYOUT: fuldskærm 9:16 centreret, progress-streger øverst, tap højre/venstre */
+:root{color-scheme:dark;--ink:#240105;--red:#9C0004;--rosa:#FFE7E0;--laks:#F88379;--lilla:#524299;--lav:#BFB5F7;--pet:#016D70}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.phone{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));overflow:hidden;border-radius:clamp(0px,(100vw - 560px)*99,22px);box-shadow:0 30px 80px #0008}
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
+.bars i{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.top{position:absolute;top:24px;left:16px;right:16px;display:flex;align-items:center;gap:10px;z-index:5;font-weight:700;font-size:14px}
+.top .dot{width:26px;height:26px;border-radius:6px;background:#E5202E;display:grid;place-items:center}
+.top .sp{flex:1}
+.top button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:18px}
+.top button:focus-visible{outline:2px solid #fff}
+.card{position:absolute;inset:0;padding:96px 28px 40px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.card.on{opacity:1}
+.k{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:14px}
+.big{font-weight:900;line-height:.95;letter-spacing:-.03em;font-size:clamp(56px,19vw,104px);font-variant-numeric:tabular-nums}
+.mid{font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1.05;letter-spacing:-.01em}
+.t{font-size:19px;margin-top:14px;max-width:30ch}
+.s{font-size:14px;opacity:.8;margin-top:18px;max-width:34ch}
+.on .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.on .rise:nth-child(2){animation-delay:.12s}.on .rise:nth-child(3){animation-delay:.24s}.on .rise:nth-child(4){animation-delay:.36s}.on .rise:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.arcs{position:absolute;right:-90px;top:-60px;width:340px;height:340px;opacity:.18;pointer-events:none}
+.on .arcs circle{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.arcs circle{transform-origin:0 340px;fill:none;stroke:#fff;stroke-width:26}
+.list{margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.row b{white-space:nowrap}
+.num{display:flex;gap:14px;align-items:flex-start;margin:10px 0}
+.num span{flex:none;width:34px;height:34px;display:grid;place-items:center;background:#fff;color:var(--red);font-weight:900;border-radius:4px}
+.num p{font-weight:700;font-size:18px;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{background:#ffffff26;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.two .big{font-size:clamp(40px,11vw,60px)}
+.tap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2fr;z-index:4}
+.tap button{all:unset;cursor:pointer}
+.hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;opacity:.7;z-index:5}
+.start{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 28px;background:linear-gradient(#24010500,#240105 55%),radial-gradient(circle at 70% 25%,#9C0004,#240105 60%)}
+.start button{all:unset;cursor:pointer;margin-top:22px;background:#fff;color:var(--ink);font-weight:800;padding:15px 22px;border-radius:99px;text-align:center}
+.start button+button{background:transparent;color:#fff;border:1px solid #ffffff66}
+.start button:focus-visible{outline:3px solid var(--laks)}
+</style>
+<div class="stage"><div class="phone" id="ph">
+  <div class="bars" id="bars"></div>
+  <div class="top"><span class="dot"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 13a1 1 0 0 1 0 0"/><path d="M3 9a4 4 0 0 1 4 4"/><path d="M3 5a8 8 0 0 1 8 8"/></g></svg></span>brugersignalet.<span class="sp"></span>
+    <button id="mute" aria-label="Lyd til/fra">🔇</button><button id="pause" aria-label="Pause">❚❚</button></div>
+  <div id="cards"></div>
+  <div class="tap"><button id="prev" aria-label="Forrige kort"></button><button id="next" aria-label="Næste kort"></button></div>
+  <div class="start" id="start">
+    <div class="k">Brugeraktivering · DR</div>
+    <div class="big" style="font-size:clamp(80px,26vw,140px)">2026</div>
+    <div class="t">Året der gik – i tal, læringer og tak. Tryk til højre for næste kort.</div>
+    <button id="go">Afspil med lyd</button><button id="goq">Uden lyd</button>
+  </div>
+</div></div>
+<script>
+{
+const C=[
+ {bg:'var(--ink)',h:`<div class="k rise">brugersignalet.</div><div class="big rise">2026</div><div class="t rise">Året, hvor vi begyndte at måle, hvad vores kommunikation faktisk flytter.</div>`},
+ {bg:'var(--red)',h:`<div class="k rise">Årets bedste uge</div><div class="big rise" data-n="17700" data-p="ca. ">0</div><div class="t rise">flere brugere om dagen på DRTV, DR Lyd og dr.dk end uden vores kommunikation – i uge 49.</div><div class="s rise">Snit siden målestart i oktober: ca. 13.000 om dagen.</div>`},
+ {bg:'var(--rosa)',fg:'var(--red)',h:`<div class="k rise">Flere vil høre fra os</div><div class="two rise"><div><div class="big" data-n="28800" data-p="+">0</div><div style="color:var(--ink)">flere med præferencesamtykke</div></div><div><div class="big" data-n="7900" data-p="+">0</div><div style="color:var(--ink)">flere med nyhedsbrevssamtykke</div></div></div><div class="s rise" style="color:var(--ink)">Aktive ændringer siden oktober.</div>`},
+ {bg:'var(--lilla)',h:`<div class="k rise">Hver eneste uge</div><div class="big rise" data-n="830000">0</div><div class="t rise">unikke indloggede brugere får kommunikation fra os.</div>`},
+ {bg:'var(--pet)',h:`<div class="k rise">Årets format</div><div class="mid rise">Ugens bedste</div><div class="big rise" data-n="3.8" data-s=" %" data-d="1" style="margin-top:12px">0</div><div class="t rise">klikker i snit – cirka tre gange så mange som på en typisk titelmail.</div><div class="s rise">Hver lørdag siden 22. august. 7 af efterårets 10 bedste mails.</div>`},
+ {bg:'var(--ink)',h:`<div class="k rise" style="color:var(--laks)">Årets mails</div><div class="list rise">${[['Kandidattesten · valget','48.600 klik'],['Kommer snart · januar','45.000 klik'],['Julekalender: Matador-quiz','40.300 klik'],['Ugens bedste · 29. aug.','36.200 klik'],['Top 100 · quiz og afstemning','7,5 % klik']].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div><div class="s rise">Udsendelser til mindst 100.000 modtagere.</div>`},
+ {bg:'var(--laks)',fg:'var(--ink)',h:`<div class="k rise">Bedst på de andre kanaler</div><div class="list rise">${[['In-app · Under radaren','9,4 %'],['Push · Top 100 live','7,2 %'],['Banner · Kandidattesten','6,3 %'],['Banner · Sommerquiz','5,9 %']].map(r=>`<div class="row" style="border-color:#24010533"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div><div class="s rise">Klikrate, januar–juli.</div>`},
+ {bg:'var(--red)',h:`<div class="k rise">Det lærte vi i 2026</div>${['Fem anbefalinger slår ti','“Fordi du så …” løfter klikraten','Personalisering slår top 5','Konkret og kendt slår generisk','Kort tekst og kolon vinder'].map((t,i)=>`<div class="num rise"><span>${i+1}</span><p>${t}</p></div>`).join('')}`},
+ {bg:'var(--lav)',fg:'var(--ink)',h:`<div class="k rise">Nyt i år</div><div class="chips rise">${['Kommer snart-mails','Kandidattest og Top 100','Velkomstmail','Ugens bedste','Vind weekenden','Effektmåling med kontrolgruppe','Personaliseret banner på DRTV','AI-emnelinjer','Spørgeskemaer med Analyse','PNH med Nyhederne','Nyt brugersignal','Julekalender-quiz'].map(x=>`<span style="background:#52429926">${x}</span>`).join('')}</div>`},
+ {bg:'var(--ink)',h:`<div class="k rise">Tak til</div><div class="mid rise">Redaktionerne, Publicering, Analyse og Teknologi</div><div class="t rise">– og alle jer, der har sendt os idéer og indsigter.</div>`},
+ {bg:'var(--red)',h:`<div class="k rise">Det tager vi med ind i 2027</div><div class="mid rise">Mere effekt.<br>Færre, bedre mails.<br>Flere vil høre fra os.</div><div class="t rise" style="margin-top:28px">Glædelig jul og godt nytår<br><b>Brugeraktivering</b></div>`}
+];
+const D=6500,arcs=`<svg class="arcs" viewBox="0 0 340 340" aria-hidden="true"><circle cx="0" cy="340" r="120"/><circle cx="0" cy="340" r="200"/><circle cx="0" cy="340" r="280"/></svg>`;
+const cards=document.getElementById('cards'),bars=document.getElementById('bars');
+cards.innerHTML=C.map(c=>`<section class="card" style="background:${c.bg};color:${c.fg||'#fff'}">${arcs}<div>${c.h}</div></section>`).join('');
+bars.innerHTML=C.map(()=>'<i><b></b></i>').join('');
+const els=[...cards.children],fills=[...bars.querySelectorAll('b')];
+let i=0,t0=0,el=0,paused=false,raf=0,started=false;
+const fmt=(v,d)=>v.toLocaleString('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d});
+function count(card){card.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n,d=+(n.dataset.d||0),p=n.dataset.p||'',s=n.dataset.s||'',st=performance.now();
+ const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=now=>{const k=red?1:Math.min(1,(now-st)/1400),e=1-Math.pow(1-k,3);const v=d?to*e:(k<1&&to>=1000?Math.round(to*e/100)*100:Math.round(to*e));n.textContent=p+fmt(v,d)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function show(n){i=Math.max(0,Math.min(C.length-1,n));els.forEach((e,j)=>e.classList.toggle('on',j===i));fills.forEach((f,j)=>f.style.width=j<i?'100%':'0');el=0;t0=performance.now();count(els[i]);music.chord(i)}
+function tick(now){if(!paused){el=now-t0;fills[i].style.width=Math.min(100,el/D*100)+'%';if(el>=D){if(i<C.length-1)show(i+1);else{paused=true;fills[i].style.width='100%'}}}else t0=now-el;raf=requestAnimationFrame(tick)}
+/* Musik: en lille original synth-loop lavet i browseren (ingen lydfil) */
+const music={ctx:null,on:false,g:null,
+ start(){try{const A=window.AudioContext||window.webkitAudioContext;this.ctx=new A();this.g=this.ctx.createGain();this.g.gain.value=.18;this.g.connect(this.ctx.destination);this.on=true;this.loop()}catch(e){this.on=false}},
+ note(f,t,len,type,vol){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+len+.05)},
+ prog:[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],k:0,
+ loop(){if(!this.ctx)return;const c=this.ctx,b=.42,t=c.currentTime+.05;
+  for(let bar=0;bar<4;bar++){const ch=this.prog[(this.k+bar)%4],s=t+bar*b*4;
+   ch.forEach(f=>this.note(f,s,b*3.6,'triangle',.08));this.note(ch[0]/2,s,b*1.8,'sine',.22);this.note(ch[0]/2,s+b*2,b*1.8,'sine',.18);
+   for(let q=0;q<8;q++)this.note(ch[q%3]*2,s+q*b/2,.18,'square',.025)}
+  this.k++;this.tm=setTimeout(()=>this.loop(),b*16*1000-60)},
+ chord(n){if(this.on&&this.ctx){const t=this.ctx.currentTime;[523.3,659.3,784].forEach((f,j)=>this.note(f*(1+(n%3)*.125),t+j*.04,.5,'sine',.05))}},
+ toggle(){if(!this.ctx){this.start();return true}if(this.ctx.state==='running'){this.ctx.suspend();return false}this.ctx.resume();return true}};
+const mute=document.getElementById('mute'),pb=document.getElementById('pause');
+function begin(withSound){if(started)return;started=true;document.getElementById('start').remove();if(withSound){music.start();mute.textContent='🔊'}show(0);raf=requestAnimationFrame(tick)}
+document.getElementById('go').onclick=()=>begin(true);document.getElementById('goq').onclick=()=>begin(false);
+document.getElementById('next').onclick=()=>{paused=false;pb.textContent='❚❚';show(i+1)};
+document.getElementById('prev').onclick=()=>{paused=false;pb.textContent='❚❚';show(i-1)};
+mute.onclick=()=>{mute.textContent=music.toggle()?'🔊':'🔇'};
+pb.onclick=()=>{paused=!paused;pb.textContent=paused?'▶':'❚❚'};
+addEventListener('keydown',e=>{if(!started&&(e.key==='Enter'||e.key===' ')){begin(false);return}if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);if(e.key===' '){e.preventDefault();pb.click()}});
+}
+</script>
+</body>
+</html>
