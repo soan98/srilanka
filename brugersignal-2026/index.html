@@ -59,6 +59,38 @@ body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-s
 .chips span{background:#ffffff26;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
 .two .big{font-size:clamp(40px,11vw,60px)}
+.hb{margin:12px 0}
+.hb .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.hb .lab b{white-space:nowrap}
+.hb .tr{height:14px;background:#ffffff26;border-radius:3px;overflow:hidden}
+.hb .f{height:100%;width:0;background:#fff;border-radius:3px}
+.on .hb .f{width:var(--w);transition:width 1.1s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.plot{position:relative;display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:22px}
+.plot .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.plot .c i{display:block;width:100%;height:0;background:#ffffff55;border-radius:3px 3px 0 0}
+.on .plot .c i{height:var(--h);transition:height 1s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.plot .c.hi i{background:#fff}
+.plot .c em{font-style:normal;font-size:13px;font-weight:800;margin-bottom:4px;opacity:0}
+.on .plot .c em{opacity:1;transition:opacity .4s 1.1s}
+.xl{display:flex;gap:8px;margin-top:6px}.xl span{flex:1;text-align:center;font-size:12px;opacity:.8}
+.avg{position:absolute;left:0;right:0;border-top:2px dashed #ffffffaa;pointer-events:none}
+.avg span{position:absolute;left:0;top:-20px;font-size:12px;font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:22px;max-width:270px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#ffffff30}
+.on .dots i.h{background:var(--laks);transition:background .25s var(--dl,0s)}
+.spark{width:100%;max-width:340px;margin-top:20px;overflow:visible}
+.spark path{fill:none;stroke:var(--laks);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
+.on .spark path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .3s}
+.spark circle{fill:#fff}.spark text{fill:#fff;font:700 13px "Inter Tight",system-ui;opacity:.9}
+.cols{display:flex;align-items:flex-end;gap:22px;height:210px;margin-top:18px}
+.cols .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.cols .c i{display:block;height:0;background:var(--red);border-radius:4px 4px 0 0;margin-top:8px}
+.on .cols .c i{height:var(--h);transition:height 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.cols .big{font-size:clamp(34px,10vw,52px)}
+.ten{display:flex;gap:6px;margin-top:22px}
+.ten i{flex:1;aspect-ratio:1;border-radius:6px;background:#ffffff26}
+.on .ten i.h{background:#fff;transition:background .3s 1.2s}
+.light .top{color:var(--ink)}.light .bars i{background:#24010530}.light .bars i b{background:var(--ink)}
 .tap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2fr;z-index:4}
 .tap button{all:unset;cursor:pointer}
 .hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;opacity:.7;z-index:5}
@@ -82,18 +114,22 @@ body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-s
 </div></div>
 <script>
 {
+const hb=(rows,max,fill,track)=>rows.map((r,j)=>`<div class="hb rise"><div class="lab"><span>${r[0]}</span><b>${r[1].toLocaleString('da-DK')}${r[2]||''}</b></div><div class="tr"${track?` style="background:${track}"`:''}><div class="f" style="--w:${(r[1]/max*100).toFixed(1)}%;--dl:${.15+j*.12}s${fill?`;background:${fill}`:''}"></div></div></div>`).join('');
+const EFF=[['u43',10729],['u44',11972],['u45',11348],['u46',14142],['u47',11986],['u48',12843],['u49',17705]],EM=18500;
 const C=[
  {bg:'var(--ink)',h:`<div class="k rise">brugersignalet.</div><div class="big rise">2026</div><div class="t rise">Året, hvor vi begyndte at måle, hvad vores kommunikation faktisk flytter.</div>`},
- {bg:'var(--red)',h:`<div class="k rise">Årets bedste uge</div><div class="big rise" data-n="17700" data-p="ca. ">0</div><div class="t rise">flere brugere om dagen på DRTV, DR Lyd og dr.dk end uden vores kommunikation – i uge 49.</div><div class="s rise">Snit siden målestart i oktober: ca. 13.000 om dagen.</div>`},
- {bg:'var(--rosa)',fg:'var(--red)',h:`<div class="k rise">Flere vil høre fra os</div><div class="two rise"><div><div class="big" data-n="28800" data-p="+">0</div><div style="color:var(--ink)">flere med præferencesamtykke</div></div><div><div class="big" data-n="7900" data-p="+">0</div><div style="color:var(--ink)">flere med nyhedsbrevssamtykke</div></div></div><div class="s rise" style="color:var(--ink)">Aktive ændringer siden oktober.</div>`},
- {bg:'var(--lilla)',h:`<div class="k rise">Hver eneste uge</div><div class="big rise" data-n="830000">0</div><div class="t rise">unikke indloggede brugere får kommunikation fra os.</div>`},
- {bg:'var(--pet)',h:`<div class="k rise">Årets format</div><div class="mid rise">Ugens bedste</div><div class="big rise" data-n="3.8" data-s=" %" data-d="1" style="margin-top:12px">0</div><div class="t rise">klikker i snit – cirka tre gange så mange som på en typisk titelmail.</div><div class="s rise">Hver lørdag siden 22. august. 7 af efterårets 10 bedste mails.</div>`},
- {bg:'var(--ink)',h:`<div class="k rise" style="color:var(--laks)">Årets mails</div><div class="list rise">${[['Kandidattesten · valget','48.600 klik'],['Kommer snart · januar','45.000 klik'],['Julekalender: Matador-quiz','40.300 klik'],['Ugens bedste · 29. aug.','36.200 klik'],['Top 100 · quiz og afstemning','7,5 % klik']].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div><div class="s rise">Udsendelser til mindst 100.000 modtagere.</div>`},
- {bg:'var(--laks)',fg:'var(--ink)',h:`<div class="k rise">Bedst på de andre kanaler</div><div class="list rise">${[['In-app · Under radaren','9,4 %'],['Push · Top 100 live','7,2 %'],['Banner · Kandidattesten','6,3 %'],['Banner · Sommerquiz','5,9 %']].map(r=>`<div class="row" style="border-color:#24010533"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div><div class="s rise">Klikrate, januar–juli.</div>`},
- {bg:'var(--red)',h:`<div class="k rise">Det lærte vi i 2026</div>${['Fem anbefalinger slår ti','“Fordi du så …” løfter klikraten','Personalisering slår top 5','Konkret og kendt slår generisk','Kort tekst og kolon vinder'].map((t,i)=>`<div class="num rise"><span>${i+1}</span><p>${t}</p></div>`).join('')}`},
+ {bg:'var(--lilla)',h:`<div class="k rise">Så mange nåede vi</div><div class="big rise" data-n="1559000" style="font-size:clamp(48px,15vw,84px)">0</div><div class="t rise">forskellige indloggede brugere i løbet af året. Typisk 711.000 om ugen.</div><div class="dots rise">${Array.from({length:100},(_,j)=>j<28?`<i class="h" style="--dl:${.6+j*.04}s"></i>`:'<i></i>').join('')}</div><div class="s rise"><b style="color:var(--laks)">●</b> 28 % af dem – ca. 443.000 – klikkede på noget fra os.</div>`},
+ {bg:'var(--red)',h:`<div class="k rise">Årets bedste uge</div><div class="big rise" data-n="17700" data-p="ca. " style="font-size:clamp(48px,15vw,84px)">0</div><div class="t rise">flere brugere om dagen på DRTV, DR Lyd og dr.dk end uden vores kommunikation – i uge 49.</div><div class="rise"><div class="plot">${EFF.map((e,j)=>`<div class="c${j==6?' hi':''}">${j==6?'<em>17.700</em>':''}<i style="--h:${(e[1]/EM*100).toFixed(1)}%;--dl:${.2+j*.09}s"></i></div>`).join('')}<div class="avg" style="bottom:${(12961/EM*100).toFixed(1)}%"><span>snit 13.000</span></div></div><div class="xl">${EFF.map(e=>`<span>${e[0]}</span>`).join('')}</div></div><div class="s rise">Målt mod kontrolgruppe siden uge 43.</div>`},
+ {bg:'var(--pet)',h:`<div class="k rise">Hver platform sin rekord</div><div class="mid rise">Bedste uge pr. platform</div>${hb([['dr.dk · uge 50',15000],['DRTV · uge 49',9500],['DR Lyd · uge 50',3400]],15000)}<div class="s rise">DR Lyds rekord kom i ugen med Genstart med Rasmus Wallbridge. Tallene overlapper og kan derfor ikke lægges sammen.</div>`},
+ {bg:'var(--rosa)',fg:'var(--red)',h:`<div class="k rise">Flere sagde ja tak</div><div class="cols rise"><div class="c"><div class="big" data-n="71300" data-p="+">0</div><div style="color:var(--ink)">præference</div><i style="--h:100%"></i></div><div class="c"><div class="big" data-n="7400" data-p="+">0</div><div style="color:var(--ink)">e-mail</div><i style="--h:10.4%"></i></div></div><div class="s rise" style="color:var(--ink)">Aktive tilvalg siden august, opgjort i unikke brugere. Det er ændringer, ikke samlet tilvækst.</div>`},
+ {bg:'var(--ink)',h:`<div class="k rise" style="color:var(--laks)">Det skal vi tage fat på</div><div class="mid rise">E-maillisten skrumper</div><svg class="spark rise" viewBox="0 0 300 130" aria-label="E-mailsamtykker: 707.000 i maj, 748.000 den 28. august, 701.000 i december"><path d="M12 85 L150 27 L288 94"/><circle cx="12" cy="85" r="5"/><circle cx="150" cy="27" r="6"/><circle cx="288" cy="94" r="5"/><text x="12" y="118">maj 707k</text><text x="150" y="12" text-anchor="middle">28/8 748k</text><text x="288" y="118" text-anchor="end">nu 701k</text></svg><div class="t rise">Reelt kan vi nå ca. 625.000 på mail, når kontrolgrupperne er trukket fra.</div><div class="s rise">Lyspunkt: 412.000 er aktive på DRTV med nyhedsbrevssamtykke – flere end i januar (401.000).</div>`},
+ {bg:'var(--laks)',fg:'var(--ink)',h:`<div class="k rise">Årets mails</div><div class="mid rise">Flest klik</div>${hb([['Kandidattesten · valget',67000],['Kommer snart · januar',64000],['Top 100 · afstemning',43000],['Julekalender: Matador-quiz',42000],['Ugens bedste · uge 35',38000]],67000,'var(--ink)','#24010522')}<div class="s rise">E-mail og nyhedsbreve, antal klik.</div>`},
+ {bg:'var(--pet)',h:`<div class="k rise">Årets format</div><div class="mid rise">Ugens bedste</div><div class="big rise" data-n="3.8" data-s=" %" data-d="1" style="margin-top:12px">0</div><div class="t rise">klikker i snit – cirka tre gange så mange som på en typisk titelmail.</div><div class="s rise">Hver lørdag siden 22. august.</div>`},
+ {bg:'var(--red)',h:`<div class="k rise">Quiz-Danmark</div><div class="big rise" data-n="510000">0</div><div class="t rise">quizzer blev startet i løbet af året.</div><div class="ten rise">${Array.from({length:10},(_,j)=>`<i${j==0?' class="h"':''}></i>`).join('')}</div><div class="s rise">Var bare hver tiende blevet til et samtykke, havde vi 51.000 flere. Det står øverst på ønskesedlen.</div>`},
+ {bg:'var(--lilla)',h:`<div class="k rise">Det lærte vi i 2026</div>${['Fem anbefalinger slår ti','“Fordi du så …” løfter klikraten','Personalisering slår top 5','Konkret og kendt slår generisk','Kort tekst og kolon vinder'].map((t,i)=>`<div class="num rise"><span style="color:var(--lilla)">${i+1}</span><p>${t}</p></div>`).join('')}`},
  {bg:'var(--lav)',fg:'var(--ink)',h:`<div class="k rise">Nyt i år</div><div class="chips rise">${['Kommer snart-mails','Kandidattest og Top 100','Velkomstmail','Ugens bedste','Vind weekenden','Effektmåling med kontrolgruppe','Personaliseret banner på DRTV','AI-emnelinjer','Spørgeskemaer med Analyse','PNH med Nyhederne','Nyt brugersignal','Julekalender-quiz'].map(x=>`<span style="background:#52429926">${x}</span>`).join('')}</div>`},
- {bg:'var(--ink)',h:`<div class="k rise">Tak til</div><div class="mid rise">Redaktionerne, Publicering, Analyse og Teknologi</div><div class="t rise">– og alle jer, der har sendt os idéer og indsigter.</div>`},
- {bg:'var(--red)',h:`<div class="k rise">Det tager vi med ind i 2027</div><div class="mid rise">Mere effekt.<br>Færre, bedre mails.<br>Flere vil høre fra os.</div><div class="t rise" style="margin-top:28px">Glædelig jul og godt nytår<br><b>Brugeraktivering</b></div>`}
+ {bg:'var(--ink)',h:`<div class="k rise" style="color:var(--laks)">Ønskesedlen 2027</div>${['Quiz og login, der spiller sammen – så quizzer kan blive til samtykker','Flere e-mailsamtykker','Færre, bedre mails – og mere effekt'].map((t,i)=>`<div class="num rise"><span>${i+1}</span><p>${t}</p></div>`).join('')}`},
+ {bg:'var(--red)',h:`<div class="k rise">Tak til</div><div class="mid rise">Redaktionerne, Publicering, Analyse og Teknologi</div><div class="t rise">– og alle jer, der har sendt os idéer og indsigter.</div><div class="t rise" style="margin-top:34px">Glædelig jul og godt nytår<br><b>Brugeraktivering</b></div>`}
 ];
 const D=6500,arcs=`<svg class="arcs" viewBox="0 0 340 340" aria-hidden="true"><circle cx="0" cy="340" r="120"/><circle cx="0" cy="340" r="200"/><circle cx="0" cy="340" r="280"/></svg>`;
 const cards=document.getElementById('cards'),bars=document.getElementById('bars');
@@ -105,7 +141,7 @@ const fmt=(v,d)=>v.toLocaleString('da-DK',{minimumFractionDigits:d,maximumFracti
 function count(card){card.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n,d=+(n.dataset.d||0),p=n.dataset.p||'',s=n.dataset.s||'',st=performance.now();
  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const step=now=>{const k=red?1:Math.min(1,(now-st)/1400),e=1-Math.pow(1-k,3);const v=d?to*e:(k<1&&to>=1000?Math.round(to*e/100)*100:Math.round(to*e));n.textContent=p+fmt(v,d)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-function show(n){i=Math.max(0,Math.min(C.length-1,n));els.forEach((e,j)=>e.classList.toggle('on',j===i));fills.forEach((f,j)=>f.style.width=j<i?'100%':'0');el=0;t0=performance.now();count(els[i]);music.chord(i)}
+function show(n){i=Math.max(0,Math.min(C.length-1,n));els.forEach((e,j)=>e.classList.toggle('on',j===i));fills.forEach((f,j)=>f.style.width=j<i?'100%':'0');el=0;t0=performance.now();count(els[i]);music.chord(i);document.getElementById('ph').classList.toggle('light',!!C[i].fg)}
 function tick(now){if(!paused){el=now-t0;fills[i].style.width=Math.min(100,el/D*100)+'%';if(el>=D){if(i<C.length-1)show(i+1);else{paused=true;fills[i].style.width='100%'}}}else t0=now-el;raf=requestAnimationFrame(tick)}
 /* Musik: Den Store Julefortælling (instrumental), brugt med tilladelse fra DR */
 const music={a:null,on:false,
