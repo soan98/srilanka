@@ -193,6 +193,7 @@ body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-s
 #snow{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .start{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 28px;background:linear-gradient(#24010500,#240105 55%),radial-gradient(circle at 70% 25%,#9C0004,#240105 60%)}
 .start .big{font-size:130px}
+.start .logo{align-self:flex-start;font-weight:900;font-size:22px;letter-spacing:-.01em;background:#fff;color:var(--red);padding:6px 12px;border-radius:6px;transform:rotate(-2deg)}
 .start button{all:unset;cursor:pointer;margin-top:14px;background:#fff;color:var(--ink);font-weight:800;padding:15px 22px;border-radius:99px;text-align:center}
 .start button+button{background:transparent;color:#fff;border:1px solid #ffffff66}
 .start button:focus-visible{outline:3px solid var(--laks)}
@@ -206,9 +207,10 @@ body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-s
   <div class="tap"><button id="tprev" aria-label="Forrige kort" tabindex="-1"></button><button id="tnext" aria-label="Næste kort" tabindex="-1"></button></div>
   <div class="nav"><button id="prev" aria-label="Forrige kort">‹</button><span class="n" id="cnt">1 / 1</span><button id="next" aria-label="Næste kort">›</button></div>
   <div class="start" id="start">
-    <div class="k">Brugeraktivering · DR</div>
+    <div class="logo">Året der gik</div>
+    <div class="mid" style="margin-top:18px">Brugeraktivering</div>
     <div class="big">2026</div>
-    <div class="t">Året der gik – i tal og tak. Du bladrer selv: tryk, swipe eller brug piletasterne.</div>
+    <div class="t">Du bladrer selv: tryk, swipe eller brug piletasterne.</div>
     <button id="go">Start med musik</button><button id="goq">Start uden lyd</button>
   </div>
 </div></div></div>
