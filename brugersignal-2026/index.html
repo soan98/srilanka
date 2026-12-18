@@ -221,15 +221,22 @@ body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-s
 .nav button:disabled{opacity:.25;cursor:default}
 .nav .n{min-width:52px;text-align:center;opacity:.85}
 #snow{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
-.start{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 28px;background:var(--red);overflow:hidden}
-.start .rings{position:absolute;right:-170px;top:-170px;width:520px;height:520px;pointer-events:none}
-.start>*:not(.rings){position:relative}
-.start button{color:var(--red)!important}
-.start button+button{color:#fff!important;border-color:#fff!important}
+.start{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 28px;overflow:hidden;background:radial-gradient(circle at 74% 28%,#F0343C 0,#D61C28 14%,#9C0004 42%,#5C000A 75%,#2A0106 110%)}
+.start>*:not(.ping):not(.grain){position:relative}
+.start .ping{position:absolute;left:74%;top:28%;width:600px;height:600px;transform:translate(-50%,-50%);pointer-events:none}
+.start .ping svg{width:100%;height:100%;overflow:visible}
+.start .ping circle{fill:none;stroke:#FFE7E0;stroke-width:1.6}
+.start .ping .dot{fill:#fff;stroke:none}
+.start .ping .glow{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffd0c8aa,#ffd0c800 70%)}
+.start .ping .w{stroke-width:2.4;opacity:0;animation:ping 3.9s cubic-bezier(.2,.6,.4,1) infinite}
+@keyframes ping{0%{r:8;opacity:.9}100%{r:290;opacity:0}}
+.start .grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay}
+.start .kk{font-size:13px;font-weight:800;letter-spacing:.32em;color:var(--rosa)}
+
 .start .big{font-size:130px}
 .start .yr{position:relative;align-self:flex-start}
-.start .logo{position:absolute;right:-14px;bottom:-12px;font-weight:900;font-size:22px;letter-spacing:-.01em;background:var(--ink);color:var(--laks);padding:6px 12px;border-radius:6px;transform:rotate(-6deg);box-shadow:0 6px 16px #0006}
-.start button{all:unset;cursor:pointer;margin-top:14px;background:#fff;color:var(--ink);font-weight:800;padding:15px 22px;border-radius:99px;text-align:center}
+.start .logo{position:absolute;right:-14px;bottom:-12px;font-weight:900;font-size:22px;letter-spacing:-.01em;background:#fff;color:var(--red);padding:6px 12px;border-radius:6px;transform:rotate(-6deg);box-shadow:0 6px 16px #0006}
+.start button{all:unset;cursor:pointer;margin-top:14px;background:#fff;color:var(--red);font-weight:800;padding:15px 22px;border-radius:99px;text-align:center}
 .start button+button{background:transparent;color:#fff;border:1px solid #ffffff66}
 .start button:focus-visible{outline:3px solid var(--laks)}
 </style>
@@ -242,9 +249,9 @@ body{background:#120002;color:#fff;font:17px/1.45 "Inter Tight",system-ui,sans-s
   <div class="tap"><button id="tprev" aria-label="Forrige kort" tabindex="-1"></button><button id="tnext" aria-label="Næste kort" tabindex="-1"></button></div>
   <div class="nav"><button id="prev" aria-label="Forrige kort">‹</button><span class="n" id="cnt">1 / 1</span><button id="next" aria-label="Næste kort">›</button></div>
   <div class="start" id="start">
-    <svg class="rings" viewBox="0 0 520 520" aria-hidden="true"><circle cx="260" cy="260" r="240" fill="none" stroke="#F88379" stroke-width="34"/><circle cx="260" cy="260" r="165" fill="none" stroke="#524299" stroke-width="34"/><circle cx="260" cy="260" r="90" fill="none" stroke="#FFE7E0" stroke-width="34"/></svg>
-    <div class="mid">Brugeraktivering</div>
-    <div class="yr"><div class="big">2026</div><div class="logo">Wrapped</div></div>
+    <div class="ping" aria-hidden="true"><div class="glow"></div><svg viewBox="-300 -300 600 600"><circle r="34" style="opacity:0.55"/><circle r="62" style="opacity:0.48"/><circle r="96" style="opacity:0.40"/><circle r="136" style="opacity:0.33"/><circle r="182" style="opacity:0.27"/><circle r="234" style="opacity:0.21"/><circle r="292" style="opacity:0.16"/><circle class="w" r="40" style="animation-delay:0s"/><circle class="w" r="40" style="animation-delay:1.3s"/><circle class="w" r="40" style="animation-delay:2.6s"/><circle class="dot" r="7"/></svg></div><svg class="grain" aria-hidden="true"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
+    <div class="kk">BRUGERAKTIVERING</div>
+    <div class="yr" style="margin-top:6px"><div class="big">2026</div><div class="logo">Wrapped</div></div>
     <div class="t">Du bladrer selv: tryk, swipe eller brug piletasterne.</div>
     <button id="go">Start med musik</button><button id="goq">Start uden lyd</button>
   </div>
